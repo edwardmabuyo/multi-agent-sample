@@ -1,0 +1,51 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #1d1d1f;
+  background: #f6f6f7;
+}
+body { margin: 0; }
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(280px, 2fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas: "header header" "chat path";
+  gap: 16px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px;
+  height: 100vh;
+  box-sizing: border-box;
+}
+header { grid-area: header; }
+h1 { font-size: 1.3rem; margin: 0 0 8px; }
+h2 { font-size: 1rem; margin: 0 0 8px; }
+.modes { display: flex; flex-wrap: wrap; gap: 8px; }
+.mode { border: 1px solid #c7c7cc; border-radius: 6px; padding: 6px 10px; background: white; cursor: pointer; }
+.mode.active { border-color: #3b5bdb; background: #edf2ff; }
+.mode input { margin-right: 6px; }
+.hint { color: #6e6e73; font-size: 0.9rem; margin: 6px 0 0; }
+.chat, .path { background: white; border: 1px solid #e5e5ea; border-radius: 8px; padding: 12px; min-height: 0; }
+.chat { grid-area: chat; display: flex; flex-direction: column; }
+.messages { list-style: none; margin: 0; padding: 0; flex: 1; overflow-y: auto; }
+.message { margin: 8px 0; padding: 8px 10px; border-radius: 8px; white-space: pre-wrap; max-width: 85%; }
+.message.user { background: #3b5bdb; color: white; margin-left: auto; }
+.message.assistant { background: #f2f2f7; cursor: pointer; }
+.message.shown { outline: 2px solid #3b5bdb; }
+.message.failed { background: #fff0f0; color: #a61b1b; }
+.message.pending { color: #6e6e73; cursor: default; }
+.badge { font-size: 0.75rem; background: #dee2e6; border-radius: 4px; padding: 1px 6px; margin-right: 8px; }
+form { display: flex; gap: 8px; margin-top: 8px; }
+form input { flex: 1; padding: 8px; font-size: 1rem; border: 1px solid #c7c7cc; border-radius: 6px; }
+form button { padding: 8px 16px; font-size: 1rem; }
+.path { grid-area: path; overflow-y: auto; }
+.steps { padding-left: 20px; margin: 0 0 12px; }
+.step { margin-bottom: 10px; }
+.step.agent .step-title strong { color: #3b5bdb; }
+.step.tool .step-title strong { color: #2b8a3e; }
+.value { display: flex; gap: 6px; font-size: 0.85rem; }
+.value span { color: #6e6e73; width: 2em; flex: none; }
+.value pre { margin: 2px 0; white-space: pre-wrap; word-break: break-word; font-size: 0.8rem; }
+@media (max-width: 800px) {
+  .page { grid-template-columns: 1fr; grid-template-areas: "header" "chat" "path"; height: auto; }
+  .chat { min-height: 60vh; }
+}
