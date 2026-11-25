@@ -20,4 +20,4 @@ for title, module, xray in [
     ("graph_orchestrator.py", graph_orchestrator, False),
     ("graph_orchestrator.py, inside each agent node (xray)", graph_orchestrator, True),
 ]:
-    print(f"%% {title}\n{module.build(model).get_graph(xray=xray).draw_mermaid()}")
+    print(f"{title}\n\n```mermaid\n{module.build(model).get_graph(xray=xray).draw_mermaid()}```\n")

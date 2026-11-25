@@ -25,3 +25,11 @@ def test_one_tool_call_then_an_answer():
         {"agent": "react_agent", "tool": None, "input": "What is 6 times 7?", "output": "6 times 7 is 42."},
         {"agent": "react_agent", "tool": "multiply", "input": {"a": 6, "b": 7}, "output": "42.0"},
     ]
+
+
+def test_a_tool_without_arguments_records_empty_input():
+    recorder = PathRecorder()
+    react_agent.build(scripted(calls("list_notes"), AIMessage("No notes."))).invoke(
+        {"messages": [HumanMessage("Any notes?")]}, config={"callbacks": [recorder]}
+    )
+    assert recorder.path[1] == {"agent": "react_agent", "tool": "list_notes", "input": {}, "output": "No notes yet."}

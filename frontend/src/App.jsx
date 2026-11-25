@@ -42,7 +42,7 @@ export default function App() {
             </label>
           ))}
         </div>
-        <p className="hint">{MODES.find((option) => option.id === mode).hint}</p>
+        <p className="hint">{MODES.find((option) => option.id === mode).hint}. Each message is handled on its own: there is no chat memory.</p>
       </header>
 
       <main className="chat">

@@ -37,19 +37,19 @@ def test_graph_mode_path_starts_with_the_router():
     }
 
 
-def test_earlier_turns_are_sent_with_the_next_message():
+def test_each_message_stands_alone():
     seen = []
 
     class Spy(type(scripted())):
         def _generate(self, messages, *args, **kwargs):
-            seen.append([message.text for message in messages])
+            seen.append([message.type for message in messages])
             return super()._generate(messages, *args, **kwargs)
 
-    client = create_app(Spy(messages=iter([AIMessage("Hi Ada."), AIMessage("You are Ada.")]))).test_client()
+    client = create_app(Spy(messages=iter([AIMessage("Hi Ada."), AIMessage("I don't know.")]))).test_client()
     post(client, "I am Ada.")
     post(client, "Who am I?")
 
-    assert seen[1][-3:] == ["I am Ada.", "Hi Ada.", "Who am I?"]
+    assert seen[1] == ["system", "human"]  # no earlier turns: no memory between messages
 
 
 def test_bad_requests_are_rejected():

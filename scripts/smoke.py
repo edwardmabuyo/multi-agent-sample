@@ -29,12 +29,12 @@ def main() -> None:
     model = bedrock_model()  # stops with a clear message if .env has no AWS keys
     print(f"model: {model.model_id}")
     client = create_app(model).test_client()
-    session_id = f"smoke-{uuid.uuid4().hex[:8]}"
+    session_id = f"smoke-{uuid.uuid4().hex[:8]}"  # one Langfuse session for the whole run
     table = []
     for message in SAMPLES:
         row = [message]
         for mode in MODES:
-            body = client.post("/chat", json={"message": message, "mode": mode, "session_id": f"{session_id}-{mode}"}).get_json()
+            body = client.post("/chat", json={"message": message, "mode": mode, "session_id": session_id}).get_json()
             print(f"\n[{mode}] {message}")
             for step in body.get("path", []):
                 print(f"  {step['agent']:<13} {step['tool'] or '(agent)':<13} in={step['input']!r:.70}  out={step['output']!r:.70}")

@@ -26,7 +26,7 @@ class PathRecorder(BaseCallbackHandler):
 
     def on_tool_start(self, serialized, input_str, *, run_id, metadata=None, inputs=None, **kwargs) -> None:
         agent = (metadata or {}).get("lc_agent_name", "unknown")
-        self._start(run_id, agent, tool=(serialized or {}).get("name"), given=inputs or input_str)
+        self._start(run_id, agent, tool=(serialized or {}).get("name"), given=input_str if inputs is None else inputs)
 
     def on_tool_end(self, output, *, run_id, **kwargs) -> None:
         self._finish(run_id, _readable(output))
