@@ -3,7 +3,7 @@ PY = .venv/bin/python
 .PHONY: install backend frontend test smoke models graphs
 
 install:  ## create the Python 3.12 venv and install both halves
-	uv venv --python 3.12 .venv
+	uv venv --allow-existing --python 3.12 .venv
 	uv pip install --python $(PY) -r backend/requirements.txt
 	cd frontend && npm install
 
